@@ -30,7 +30,7 @@ from db.config import get_settings
 settings = get_settings()
 
 app = FastAPI(
-    title="RetailCo E-commerce API",
+    title="Shopico E-commerce API",
     version="1.0.0",
     description="API for managing customers, products, orders, inventory, and shipments.",
 )

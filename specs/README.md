@@ -1,6 +1,6 @@
-# RetailCo Operations & AI Support — Specifications
+# Shopico Operations & AI Support — Specifications
 
-This folder contains the architecture, database, class, API, and AI agent design specifications for the RetailCo platform.
+This folder contains the architecture, database, class, API, and AI agent design specifications for the Shopico platform.
 
 ## Documents
 1. [Overall System Architecture](architecture.md) — Frontend portals, FastAPI backend, authentication, SQLite persistence, and RAG/Agent layers.

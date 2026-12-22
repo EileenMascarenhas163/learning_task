@@ -82,7 +82,7 @@ def build_order_tools(ctx: ToolkitContext) -> List[StructuredTool]:
         return ctx.record("cancel_order", {"order_id": order_id, "reason": reason}, res)
 
     def process_refund(payment_id: str, amount: float, reason: str = "Customer requested refund") -> str:
-        """Executes a payment refund ONLY after the customer has explicitly confirmed. Strictly prevents refunds exceeding ₹100.00."""
+        """Executes a payment refund ONLY after the customer has explicitly confirmed. Strictly prevents refunds exceeding ₹10,000.00."""
         if not ctx.has_prior_turns or not ctx.user_confirmed:
             res = {
                 "success": False,

@@ -1,5 +1,5 @@
 -- ============================================================================
--- RetailCo Base Relational Schema
+-- Shopico Base Relational Schema
 -- Includes engine-level data integrity constraints, CHECK clauses, and foreign keys.
 -- ============================================================================
 

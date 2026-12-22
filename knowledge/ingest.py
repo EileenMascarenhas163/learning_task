@@ -45,7 +45,7 @@ def ingest_knowledge_base() -> int:
     client = chromadb.PersistentClient(path=str(CHROMA_DIR))
     collection = client.get_or_create_collection(
         name=COLLECTION_NAME,
-        metadata={"description": "RetailCo corporate policy and SLA documents"},
+        metadata={"description": "Shopico corporate policy and SLA documents"},
     )
 
     all_chunks = []

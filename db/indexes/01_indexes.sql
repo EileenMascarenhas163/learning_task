@@ -1,5 +1,5 @@
 -- ============================================================================
--- RetailCo Production Index Optimization Script
+-- Shopico Production Index Optimization Script
 -- Accelerates high-frequency filters, joins, and sorting operations.
 -- ============================================================================
 

@@ -22,7 +22,7 @@ export function CustomerDashboard() {
     <>
       <div className="storefront-hero p-5 sm:p-8 md:p-10 lg:p-12 mb-6 sm:mb-8">
         <div className="z-10 max-w-xl">
-          <span className="hero-tag">Official RetailCo Store</span>
+          <span className="hero-tag">Official Shopico Store</span>
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-3">
             Discover Quality Products
             <br className="hidden sm:inline" /> Delivered Directly to You

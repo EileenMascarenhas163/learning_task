@@ -1,6 +1,6 @@
 
 
-# RetailCo Hardware Warranty & Replacement Policy
+# Shopico Hardware Warranty & Replacement Policy
 
 ## 1. Standard Hardware Coverage
 - **Section 1.1**: All new electronic hardware and accessories are covered under a **1-Year Limited Manufacturer Warranty** against defects in materials and workmanship.

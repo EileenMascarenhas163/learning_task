@@ -41,7 +41,7 @@ export function Sidebar() {
         <div className="flex items-center gap-3 min-w-0">
           <span className="brand-mark">R</span>
           <div className="min-w-0">
-            <strong className="sidebar-brand-title block truncate">RetailCo</strong>
+            <strong className="sidebar-brand-title block truncate">Shopico</strong>
             <div className="sidebar-portal-label truncate">{portalLabel}</div>
           </div>
         </div>

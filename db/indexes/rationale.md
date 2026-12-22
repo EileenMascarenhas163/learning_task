@@ -1,6 +1,6 @@
 # Index Optimization Rationale & Query Plan Analysis
 
-This document provides the technical justification and query execution plan impact for each database index configured in RetailCo.
+This document provides the technical justification and query execution plan impact for each database index configured in Shopico.
 
 ---
 

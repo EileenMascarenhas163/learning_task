@@ -11,7 +11,7 @@ class AgentSettings(BaseSettings):
     gemini_fallback_models: str = "gemini-3.5-flash-lite,gemini-3.5-flash"
     gemini_temperature: float = 0.2
     gemini_thinking_budget: int = 0
-    max_auto_refund_limit: float = 100.00
+    max_auto_refund_limit: float = 10000.00
     max_agent_iterations: int = 6
 
     @property

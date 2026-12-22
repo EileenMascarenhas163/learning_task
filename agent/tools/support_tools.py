@@ -25,11 +25,12 @@ def build_support_tools(ctx: ToolkitContext) -> List[StructuredTool]:
         order_id: Optional[str] = None,
         status: str = "OPEN",
     ) -> str:
-        """Creates a support ticket ONLY after asking for clarification in a prior turn if the issue remains unresolved."""
-        if not ctx.has_prior_turns:
+        """Creates a support ticket ONLY after clarification and explicit customer confirmation."""
+        if not ctx.has_prior_turns or not ctx.user_confirmed:
             res = {
                 "success": False,
-                "error": "Ask the customer for more information first. Only create a ticket if the issue remains unresolved after clarification.",
+                "confirmation_required": True,
+                "error": "Do not create the ticket yet. Ask the customer if they want you to raise a support ticket (a support agent will reply back within 24 hours).",
             }
             return ctx.record("create_ticket", {"blocked": True}, res)
 

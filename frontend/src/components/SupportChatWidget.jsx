@@ -204,7 +204,7 @@ export function SupportChatWidget() {
                 <div style={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.2 }}>Customer Support AI</div>
                 <div style={{ fontSize: '11px', color: '#e0e7ff', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span style={{ width: '6px', height: '6px', borderRadius: '9999px', backgroundColor: '#6ee7b7', display: 'inline-block' }} />
-                  <span>Online &bull; RetailCo Assistant</span>
+                  <span>Online &bull; Shopico Assistant</span>
                 </div>
               </div>
             </div>

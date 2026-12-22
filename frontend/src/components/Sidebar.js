@@ -31,7 +31,7 @@ export const Sidebar = () => {
         <div class="flex items-center gap-3 min-w-0">
           <span class="brand-mark">R</span>
           <div class="min-w-0">
-            <strong class="sidebar-brand-title block truncate">RetailCo</strong>
+            <strong class="sidebar-brand-title block truncate">Shopico</strong>
             <div class="sidebar-portal-label truncate">${portalLabel}</div>
           </div>
         </div>

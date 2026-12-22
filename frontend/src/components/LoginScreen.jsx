@@ -84,7 +84,7 @@ export function LoginScreen({ portal = 'customer' }) {
         <div className="auth-card">
           <div className="auth-brand">
             <div className="auth-brand-badge">R</div>
-            <span className="auth-brand-name">RetailCo</span>
+            <span className="auth-brand-name">Shopico</span>
           </div>
 
           <div className="auth-header">
