@@ -24,8 +24,9 @@ class SupportAgent:
     def __init__(self, db: Session, customer_id: Optional[str] = None):
         self.db = db
         self.customer_id = customer_id
-        self.toolkit = AgentToolkit(db, customer_id=customer_id)
+        self.toolkit = AgentToolkit(db, customer_id=customer_id)    
         self.tools = self.toolkit.get_langchain_tools()
+        #tools = await load_retailco_mcp_tools(self.user_jwt)
 
     def _build_graph(self, model_name: str):
         customer_context = get_customer_context(self.db, self.customer_id)

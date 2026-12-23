@@ -36,7 +36,7 @@ def support_chat(
 ):
     customer_id = _resolve_customer_id(payload, current_user)
     agent = SupportAgent(db=db, customer_id=customer_id)
-
+    #SupportAgent(db=db, customer_id=customer_id, user_jwt=token).
     formatted_history = (
         [{"role": h.role, "message": h.message} for h in payload.history]
         if payload.history
