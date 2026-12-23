@@ -18,9 +18,9 @@ flowchart LR
     end
 
     subgraph Agent["LangChain + LangGraph Agent"]
-        LG["SupportAgent\nStateGraph (agent <-> ToolNode)"]
+        LG["SupportAgent\n(core.py + graph.py + context.py)"]
         TK["AgentToolkit\norder_tools + support_tools"]
-        GR["Guardrails\nRefund Limit (₹100) + Cancellation Invariant"]
+        GR["Guardrails\nRefund Limit (₹10,000) + Cancellation Invariant"]
     end
 
     subgraph Data["Data & Knowledge"]

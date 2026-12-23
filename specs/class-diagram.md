@@ -21,6 +21,7 @@ classDiagram
         +bool escalated
         +str created_ticket_id
         +bool has_prior_turns
+        +bool user_confirmed
         +is_authorized_order(order) bool
         +record(tool, input, output) str
     }
@@ -34,8 +35,8 @@ classDiagram
         +str customer_id
         +AgentToolkit toolkit
         +list tools
-        -_get_customer_context() str
         -_build_graph(model_name) CompiledStateGraph
+        -_prepare_turn(user_message, session_history) list
         +run(user_message, session_history) dict
         +stream(user_message, session_history) Iterator~dict~
     }
