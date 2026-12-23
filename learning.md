@@ -434,3 +434,48 @@ sequenceDiagram
   * Add `slowapi` (or a Redis sliding-window counter) keyed by `current_user["customer_id"]` on `/api/v1/support/chat/stream` (e.g., `@limiter.limit("20/minute")`) to prevent abuse and runaway API bills.
 * **Not Implemented — Cost & Token Tracking (How to Implement)**:
   * In `agent_node` ([agent/graph.py](agent/graph.py)), read `response.usage_metadata` (`input_tokens`, `output_tokens`, `total_tokens`), compute cost from model pricing, and persist/log `(customer_id, session_id, model, input_tokens, output_tokens, cost_inr)` to a `llm_usage_logs` table or observability tool (LangSmith / OpenTelemetry).
+
+
+
+
+
+
+## 3. Domain model / class diagram
+The domain model follows a centered **Order** aggregate.
+
+```text
++------------------+          1:N          +------------------+
+|     Customer     | <-------------------- |      Order       |
++------------------+                       +------------------+
+| - customer_id    |                       | - order_id       |
+| - name           |                       | - status         |
+| - email          |                       | - total_amount   |
++------------------+                       +--------+---------+
+                                                    |
+                                          +---------+---------+
+                                          |         |         |
+                                         1:1       1:1       1:N
+                                          |         |         |
+                  +------------------+----+         |         +----+------------------+
+                  |     Payment      |              |              |     Product      |
+                  +------------------+     +--------+---------+    +------------------+
+                  | - payment_id     |     |    Shipment      |    | - product_id     |
+                  | - amount         |     +------------------+    | - name           |
+                  | - status         |     | - shipment_id    |    | - price          |
+                  +------------------+     | - tracking_no    |    +--------+---------+
+                                           | - carrier        |             |
+                                           +--------+---------+            1:N
+                                                    |                       |
+                                                   N:1                     1:N
+                                                    |             +---------+----------+
+                                           +--------+---------+   |     Inventory      |
+                                           | Fulfilment Centre| < |--------------------|
+                                           +------------------+   | - quantity_avail   |
+                                           | - centre_id      |   | - quantity_resrv   |
+                                           | - location       |   +--------------------+
+                                           +------------------+
+```
+- **Order** has a 1:1 relationship with **Payment** and **Shipment**.
+- **Order** is placed by a **Customer** (N:1).
+- **Inventory** acts as a junction between **Product** and **Fulfilment Centre**, tracking stock levels for specific items at specific locations.
+- **Shipment** links an **Order** to the **Fulfilment Centre** from which it originated.
